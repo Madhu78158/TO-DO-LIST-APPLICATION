@@ -1,0 +1,21 @@
+1. sequelize.define()
+   ↓
+   Model stored in ORM memory
+
+2. sequelize.sync() / migration
+   ↓
+   DB tables created
+
+3. CRUD operations
+   ↓
+   ORM converts objects → SQL queries
+
+
+* Once the DB Connection is established(which means instance of sequelize gets created), 
+then only the DB Model has to be Created (blueprint gets stored in in-memory (RAM)) : 
+This process is called Model Registration
+
+*Basic auditing tracks timestamps like createdAt and updatedAt. Advanced auditing tracks detailed 
+change history including field-level modifications, previous and new values, timestamps, and user identity.
+
+*In this Project, we are just using basic auditing
