@@ -58,6 +58,22 @@ class TaskService {
     return { message : "Task deleted successfully" }; 
   }
 
+  static async restoreTask(taskId,userId){
+
+    const task = await Task.findOne({ 
+      where : {id : taskId, userId},
+      paranoid : false
+    })
+
+    if(!task){
+      throw new Error("Task Not Found");
+    }
+
+    await task.restore();
+
+    return {message : "Task Restored successfully"}
+  }
+
 }
 
 module.exports = TaskService;

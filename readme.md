@@ -85,3 +85,10 @@ Tomorrow (24-02-2026)
 Learn : Entity Life Cycle (Task and User) 
 
 Task LifeCycle : CREATED -> PENDING -> COMPLETED -> ARCHIVED
+
+
+Improvements Needed :
+
+1. Application logs (can be stored in files and then logged into centralised log storage like ELK)
+2. Audit logs (must be stored in DB : because audit logs indicate the changes in the business data)
+3. Authentication Middleware
