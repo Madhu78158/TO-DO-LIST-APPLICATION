@@ -19,3 +19,9 @@ This process is called Model Registration
 change history including field-level modifications, previous and new values, timestamps, and user identity.
 
 *In this Project, we are just using basic auditing
+
+Request Parameters:
+
+   req.query.param_name : To access query parameters
+   req.param.param_name : To access path parameters
+   req.body : To access body parameters

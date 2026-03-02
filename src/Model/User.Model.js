@@ -1,8 +1,8 @@
-  const { DataTypes } = require("sequelize");
-  const { v4: uuidv4 } = require("uuid");
+import { DataTypes } from "sequelize";
+import { v4 as uuidv4 } from "uuid";
+import  sequelize  from "../config/db.js";
 
-  module.exports = (sequelize) => {
-    const User = sequelize.define("User", 
+ const User = sequelize.define("User", 
     {
       id: {
         type: DataTypes.UUID,
@@ -54,5 +54,4 @@
     }
   );
 
-    return User;
-  };
+export default User;

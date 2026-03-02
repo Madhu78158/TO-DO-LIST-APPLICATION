@@ -1,5 +1,5 @@
-import {User} from "../Model/User.Model.js"
-import {bcrypt} from "bcrypt";
+import User from "../Model/User.Model.js"
+import bcrypt from "bcrypt";
 
 class userService {
 
@@ -35,4 +35,4 @@ class userService {
 
 }
 
-module.exports = userService;
+export default userService;

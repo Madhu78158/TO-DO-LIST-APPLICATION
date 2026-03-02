@@ -1,4 +1,4 @@
-import {Task} from "../Model"
+import Task from "../Model/Task.Model.js";
 
 class TaskService {
 
@@ -45,15 +45,15 @@ class TaskService {
   }
 
   //Method which gets called to delete
-  static async deleteTask(taskId,userId){
+  static async deleteTask({taskId,userId}){
 
-    const task = Task.findOne({where : {id:taskId,userId}})
+    const task = await Task.findOne({where : {id:taskId,userId}})
 
     if(!task){
       throw new Error("Task not found");
     }
 
-    await Task.destroy();  //This implements soft delete internally (because paranoid : true in Model)
+    await task.destroy();  //This implements soft delete internally (because paranoid : true in Model)
 
     return { message : "Task deleted successfully" }; 
   }
@@ -76,4 +76,4 @@ class TaskService {
 
 }
 
-module.exports = TaskService;
+export default TaskService;

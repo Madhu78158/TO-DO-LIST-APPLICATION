@@ -1,4 +1,4 @@
-import {userService} from "../Service";
+import userService from "../Service/User.Service.js";
 
 class userController{
 
@@ -38,9 +38,7 @@ class userController{
             if(!email || !password){
                 return res.status(400).json({error : "email and password fields are required"})
             }
-            const user = await userService.logIn({
-                email,password
-            })
+            const user = await userService.logIn(email,password) //corrected before it was : {email,password}
 
             return res.status(200).json(user)
         }
@@ -50,4 +48,4 @@ class userController{
     }
 }
 
-module.exports = userController;
+export default userController;
